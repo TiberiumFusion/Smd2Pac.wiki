@@ -1,6 +1,6 @@
 # Basics
 ## Converting SMD files
-Find an SMD file, feed it to Smd2Pac. You can simply drop and drop it onto the Smd2Pac executable. From the command line, it can be either the very first or very last parameter. Or, you can use the `--smd` argument to put it anywhere in your argument list. **Get used to using the command line**, though, because you'll need it for...
+Find an SMD file, feed it to Smd2Pac, and it will write a a text file containing PAC3 animation. You can simply drop and drop your SMD file onto the Smd2Pac executable. From the command line, the path to the SMD file can be either the very first or very last parameter. Or, you can use the `--smd` argument to put it anywhere in your argument sequence. **Get used to using the command line**, though, because you'll need it for...
 ## Animation subtraction
 **Virtually every animation you convert will need to be subtracted!**
 
