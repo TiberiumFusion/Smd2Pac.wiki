@@ -90,4 +90,4 @@ With the `--dump-additive-smd` argument, Smd2Pac will write the subtracted SMD a
 
 |● `Smd2Pac.exe . --deep --make-additive-from idle_all_01.smd --dump-additive-smd`|
 |:-|
-|Converts all `*.smd` files in the working directory and all subfolder into PAC3 animation data and writes them to `*\*\...\*_pac3animdata.txt`. Before the conversion, each SMD is subtracted from frame `0` of `idle_all_01.smd` in order to turn them into additive animations. Additionally, the subtracted SMD animations will be written to `*\*\...\*_pac3animdata.txt`.|
+|Converts all `*.smd` files in the working directory and all subfolders into PAC3 animation data and writes them to `*\*\...\*_pac3animdata.txt`. Before the conversion, each SMD is subtracted from frame `0` of `idle_all_01.smd` in order to turn them into additive animations. Additionally, the subtracted SMD animations will be written to `*\*\...\*_pac3animdata.txt`.|
