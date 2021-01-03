@@ -55,7 +55,7 @@ You can specify a constant translation + rotation that will be applied to a chos
 ### Optimization
 Smd2Pac can optimize the output PAC3 animation data to some extent. Use the `--optimize` argument to set the optimization level.
 * `--optimize 0` No optimization.
-* `--optimize 1` Bones that don't move for the entire animation are skipped for frames after the initial frame. (Default)
+* `--optimize 1` Bones that no perceptible movement for the entire animation are ignored. (Default)
 
 ### Dumping subtracted SMDs
 With the `--dump-additive-smd` argument, Smd2Pac will write the subtracted SMD animations it calculated to a subfolder. You can import these SMDs into other software, compile them into MDLs, compare them with studiomdl/Crowbar's calculations, etc.
