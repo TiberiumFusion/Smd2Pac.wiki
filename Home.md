@@ -40,7 +40,7 @@ All named arguments are optional, unless `--ignore-bones` is present, in which c
 |`‑‑additive‑base‑frame`|Frame from the *source SMD* to use for animation subtraction. Must correspond to a valid `time` block in the SMD. Default is `0`.|`‑‑additive‑base‑frame 0`|
 |`‑‑dump‑additive‑smd`|Writes the subtracted *destination SMD* to a new SMD file in a subfolder.|`‑‑dump‑additive‑smd`|
 |`‑‑optimize`|Specify an optimization level. The default is `1`.|`‑‑optimize 0`|
-|`‑‑ignore‑bones`|A list of bones to ignore, separated by spaces. These bones won't be included in the output PAC3 animation data. If you use `‑‑-ignore‑bones`, you must also use `‑‑smd`.|`‑‑ignore‑bones ValveBiped.Bip01_L_Thigh ValveBiped.Bip01_L_Calf`|
+|`‑‑ignore‑bones`|A list of bones to ignore, separated by spaces. These bones won't be included in the output PAC3 animation data. If you use `‑‑ignore‑bones`, you must also use `‑‑smd`.|`‑‑ignore‑bones ValveBiped.Bip01_L_Thigh ValveBiped.Bip01_L_Calf`|
 |`‑‑bone‑fixup`|Can be used multiple times. Specifies a fixup translation + rotation for a specific bone. Syntax: `bone name` `TX` `TY` `TZ` `RX` `RY` `RZ`|`‑‑bone‑fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`|
 |`‑‑dont‑escape‑output`|By default, Smd2Pac escapes the output json text, which is necessary for importing into PAC3. This argument disables that.|`‑‑dont‑escape‑output`|
 
