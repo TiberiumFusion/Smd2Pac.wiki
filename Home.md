@@ -8,7 +8,7 @@ SMD animations are a kind of "baked" animation. They include a composition of th
 
 The solution is to "subtract" the model's bind pose from your SMD animation, thus turning it into an "additive" animation that PAC3 will combine with the innate engine pose to produce the full pose. Smd2Pac will do the subtraction and all of the complex math for you with via a single argument. You could use studiomdl and Crowbar instead, but Smd2Pac usually does a better job of avoiding singularities and precision loss that would otherwise require you to manually create some fixup rotations.
 
-**Animation subtraction requires two SMDs files.** The *destination SMD* contains the animation you want to see with pac in gmod. The *source SMD* contains the base pose for your model (ideally, the bind pose that was used in the destination SMD). If your model doesn't have an SMD animation that contains its bind pose, you should pick an SMD that contains the most neutral pose available, such as the idle standing animation.
+**Animation subtraction requires two SMD files.** The *destination SMD* contains the animation you want to see with pac in gmod. The *source SMD* contains the base pose for your model (ideally, the bind pose that was used in the destination SMD). If your model doesn't have an SMD animation that contains its bind pose, you should pick an SMD that contains the most neutral pose available, such as the idle standing animation.
 
 Only one frame from the *source SMD* will be used for subtraction on *all* frames of your *destination SMD*, so choose wisely. The very first frame (`time 0`) will suffice for most situations.
 
