@@ -23,6 +23,8 @@ The `custom animation` part in PAC3 creates and accepts animation data in a json
 
 Save the outfit file, then re-load your pac from that file. If pac still ignores it, you probably didn't paste it into the file correctly.
 
+Alternatively, you can upload your animation data to a direct web link, like a pastebin paste, and set the `url` property to the URL of the paste.
+
 Once you have the animation data loaded up in pac, the last thing you need to do is set the `custom animation` part's `rate` property to the framerate of your SMD animation. For example, if you set `rate` to 30, your animation will play back at 30 frames per second. If you got your SMD file from an MDL, then the frame rate will be specified by the `fps` param somewhere in the SMD's `$sequence` block in the QC file.
 
 <br/>
