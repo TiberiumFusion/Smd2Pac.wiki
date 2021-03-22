@@ -50,12 +50,12 @@ All named arguments are optional, unless `--ignore-bones` is present, in which c
 
 # Advanced options
 ### Bone fixups
-You can specify a constant translation + rotation that will be applied to a chosen bone for the entire animation. This is useful for undoing errors in additive SMD files that were subtracted by studiomdl and decompiled with Crowbar. For example, if your subtracted SMD animation has an erroneous -90 Z rotation on the root bone, you can tell Smd2Pac to apply a +90 Z rotation fixup to cancel out the error. If your model is a valve biped, that might look like this: `--bone-fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`. The `--bone-fixup` argument can be used multiple times.
+You can specify a constant translation + rotation that will be applied to a chosen bone for the entire animation. This is useful for undoing errors in additive SMD files that were subtracted by studiomdl and decompiled with Crowbar. For example, if your subtracted SMD animation has an erroneous -90 Z rotation on the root bone, you can tell Smd2Pac to apply a +90 Z rotation fixup to cancel out the error. If your model is a valve biped, that might look like this: `--bone-fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`. The `--bone-fixup` argument can be used multiple times to create multiple fixups for several bones.
 
 ### Optimization
 Smd2Pac can optimize the output PAC3 animation data to some extent. Use the `--optimize` argument to set the optimization level.
 * `--optimize 0` No optimization.
-* `--optimize 1` Bones that no perceptible movement for the entire animation are ignored. (Default)
+* `--optimize 1` Bones that have no perceptible movement for the entire animation are ignored. (Default)
 
 ### Dumping subtracted SMDs
 With the `--dump-additive-smd` argument, Smd2Pac will write the subtracted SMD animations it calculated to a subfolder. You can import these SMDs into other software, compile them into MDLs, compare them with studiomdl/Crowbar's calculations, etc.
