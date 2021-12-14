@@ -43,14 +43,25 @@ All named arguments are optional, unless `--ignore-bones` is present, in which c
 |`‑‑dump‑additive‑smd`|Writes the subtracted *destination SMD* to a new SMD file in a subfolder.|`‑‑dump‑additive‑smd`|
 |`‑‑optimize`|Specify an optimization level. The default is `1`.|`‑‑optimize 0`|
 |`‑‑ignore‑bones`|A list of bones to ignore, separated by spaces. These bones won't be included in the output PAC3 animation data. **If you use `‑‑ignore‑bones`, you must also use `‑‑smd`.**|`‑‑ignore‑bones ValveBiped.Bip01_L_Thigh ValveBiped.Bip01_L_Calf`|
-|`‑‑bone‑fixup`|Can be used multiple times. Specifies a fixup translation + rotation for a specific bone. Syntax: `bone name` `TX` `TY` `TZ` `RX` `RY` `RZ`|`‑‑bone‑fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`|
+|`‑‑bone‑fixup`|Can be used multiple times. Specifies a fixup translation + rotation (in SMD coordinate space) for a specific bone. Syntax: `bone name` `TX` `TY` `TZ` `RX` `RY` `RZ`|`‑‑bone‑fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`|
 |`‑‑dont‑escape‑output`|By default, Smd2Pac escapes the output json text, which is necessary for importing into PAC3. This argument disables that.|`‑‑dont‑escape‑output`|
+|`‑‑hide‑warnings`|Hides all warning messages.|`‑‑hide-warnings`|
 
 <br/>
 
 # Advanced options
 ### Bone fixups
-You can specify a constant translation + rotation that will be applied to a chosen bone for the entire animation. This is useful for undoing errors in additive SMD files that were subtracted by studiomdl and decompiled with Crowbar. For example, if your subtracted SMD animation has an erroneous -90 Z rotation on the root bone, you can tell Smd2Pac to apply a +90 Z rotation fixup to cancel out the error. If your model is a valve biped, that might look like this: `--bone-fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`. The `--bone-fixup` argument can be used multiple times to create fixups for more than one bone.
+You can specify a constant translation + rotation that will be applied to a chosen bone on every frame of the entire animation. This is useful for undoing errors in additive SMD files that were subtracted by studiomdl and decompiled with Crowbar.
+
+For example, if your subtracted SMD animation has an erroneous -90 Z rotation on the root bone, you can tell Smd2Pac to apply a +90 Z rotation fixup to cancel out the error. If your model is a valve biped, that might look like this: `--bone-fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`. The `--bone-fixup` argument can be used multiple times to create fixups for more than one bone.
+
+**Bone fixups are in SMD coordinate space and are applied after everything else!**
+<br/>**Also, SMD files and the Source engine itself have _different coordinate spaces_! Thanks, Valve!**
+
+In SMD, +X (foward) is north on the compass, +Y (right) is east on the compass, and +Z is up.
+<br/>In the Source engine, +X (foward) is east on the compass, +Y (right) is north on the compass, and +Z is up.
+<br/>If your bone fixup includes a translation but moves the bone in the wrong direction, try negating both your X and Y translations and swapping them with each other.
+
 
 ### Optimization
 Smd2Pac can optimize the output PAC3 animation data to some extent. Use the `--optimize` argument to set the optimization level.
