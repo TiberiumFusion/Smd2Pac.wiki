@@ -57,10 +57,12 @@ For example, if your subtracted SMD animation has an erroneous -90 Z rotation on
 
 **Bone fixups are in SMD coordinate space and are applied after everything else!**
 <br/>**Also, SMD files and the Source engine itself have _different coordinate spaces_! Thanks, Valve!**
+<br/>**Also also, PAC3 uses _yet another different coordinate space_ that deviates from the engine! Thanks, CapsAdmin!**
 
 In SMD, +X (foward) is north on the compass, +Y (right) is east on the compass, and +Z is up.
 <br/>In the Source engine, +X (foward) is east on the compass, +Y (right) is north on the compass, and +Z is up.
-<br/>If your bone fixup includes a translation but moves the bone in the wrong direction, try negating both your X and Y translations and swapping them with each other.
+<br/>In PAC3, +X (forward) is east on the compass, +Y (right) is _south_ on the compass, and +Z is up.
+<br/>If your bone fixup includes a translation but moves the bone in the wrong direction, try swapping both your X and Y translations, then negating either the new X value or both values.
 
 
 ### Optimization
