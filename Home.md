@@ -17,7 +17,7 @@ When you have chosen the best *source SMD* and frame to subtract from your *dest
 You can also use Smd2Pac strictly as an animation subtractor. Add the argument `--dump-additive-smd` and Smd2Pac will write the subtracted (and thus now additive) *destination SMD* to a file, which you can then import into 3D software, compile into an MDL with studiomdl, etc.
 
 ## How to get the output animation data into your PAC3 outfit
-The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation. In the PAC3 editor, you can copy and paste it directly into the `data` property of the `custom animation` part, but pac may choke on it and throw it out for no good reason. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`), look for the `custom animation` element, and paste the json animation data into its `data` property.
+The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation. In the PAC3 editor, you can copy and paste it directly into the `data` property of the `custom animation` part, but pac may choke on it and ignore it altogether. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`), look for the `custom animation` element, and paste the json animation data from Smd2Pac into its `data` property.
 
 ![Where to paste img](https://i.postimg.cc/52hL6m87/Where-to-paste.png)
 
