@@ -1,6 +1,6 @@
 # Basics
 ## Converting SMD files
-Find an SMD file, feed it to Smd2Pac, and it will write a a text file containing PAC3 animation. You can simply drop and drop your SMD file onto the Smd2Pac executable. From the command line, the path to the SMD file can be either the very first or very last parameter. Or, you can use the `--smd` argument to put it anywhere in your argument sequence. **Get used to using the command line**, though, because you'll need it for...
+Find an SMD file, feed it to Smd2Pac, and you will get a text file containing PAC3 animation data. You can simply drag and drop your SMD file onto the Smd2Pac executable. From the command line, the path to the SMD file can be either the very first or very last parameter. Or, you can use the `--smd` argument to put it anywhere in your argument sequence. **_Get used to using the command line_, though, because you'll need it for...**
 ## Animation subtraction
 **Virtually every animation you convert will need to be subtracted!**
 
@@ -14,16 +14,16 @@ Only one frame from the *source SMD* will be used for subtraction on *all* frame
 
 When you have chosen the best *source SMD* and frame to subtract from your *destination SMD*, use the arguments `--make-additive-from` and `--additive-base-frame` to feed them to Smd2Pac. See the arguments table and examples section for more info.
 
-You can also use Smd2Pac strictly as an animation subtractor. Add the argument `--dump-additive-smd` and Smd2Pac will write the subtracted (and thus now additive) *destination SMD* to a file, which you can then import into 3D software, compile into an MDL with studiomdl, etc.
+You can also use Smd2Pac strictly as an SMD animation subtractor. Add the argument `--dump-additive-smd` and Smd2Pac will write the subtracted (and thus now additive) *destination SMD* to a file, which you can then import into 3D software, compile into an MDL with studiomdl, etc.
 
 ## How to get the output animation data into your PAC3 outfit
-The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation. In the PAC3 editor, you can copy and paste it directly into the `data` property of the `custom animation` part, but pac may choke on it and ignore it altogether. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`), look for the `custom animation` element, and paste the json animation data from Smd2Pac into its `data` property.
+The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation data. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`), look for the `custom animation` element, and paste the json data string from Smd2Pac into its `data` property.
 
 ![Where to paste img](https://i.postimg.cc/52hL6m87/Where-to-paste.png)
 
 Save the outfit file, then re-load your pac from that file. If pac still ignores it, you probably didn't paste it into the file correctly.
 
-Alternatively, you can upload your animation data to a direct web link, like a pastebin paste, and set the `url` property to the URL of the paste.
+Alternatively, you can upload your animation data to a direct web link, like a pastebin paste, and set the `custom animation` part's `url` property to the URL of the paste.
 
 Once you have the animation data loaded up in pac, the last thing you need to do is set the `custom animation` part's `rate` property to the framerate of your SMD animation. For example, if you set `rate` to 30, your animation will play back at 30 frames per second. If you got your SMD file from an MDL, then the frame rate will be specified by the `fps` param somewhere in the SMD's `$sequence` block in the QC file.
 
@@ -59,9 +59,9 @@ For example, if your subtracted SMD animation has an erroneous -90 Z rotation on
 <br/>**Also, SMD files and the Source engine itself have _different coordinate spaces_! Thanks, Valve!**
 <br/>**Also also, PAC3 uses _yet another different coordinate space_ that deviates from the engine! Thanks, CapsAdmin!**
 
-In SMD, +X (foward) is north on the compass, +Y (right) is east on the compass, and +Z is up.
-<br/>In the Source engine, +X (foward) is east on the compass, +Y (right) is north on the compass, and +Z is up.
-<br/>In PAC3, +X (forward) is east on the compass, +Y (right) is _south_ on the compass, and +Z is up.
+● In SMD, +X (foward) is north on the compass, +Y (right) is east on the compass, and +Z is up.
+<br/>● In the Source engine, +X (foward) is east on the compass, +Y (right) is north on the compass, and +Z is up.
+<br/>● In PAC3, +X (forward) is east on the compass, +Y (right) is _south_ on the compass, and +Z is up.
 <br/>If your bone fixup includes a translation but moves the bone in the wrong direction, try swapping both your X and Y translations, then negating either the new X value or both values.
 
 
