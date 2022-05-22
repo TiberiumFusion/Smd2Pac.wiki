@@ -8,7 +8,7 @@ SMD animations are a kind of "baked" animation. They include a composition of th
 
 The solution is to "subtract" the model's bind pose from your SMD animation, thus creating an "additive" animation that PAC3 will combine with the realtime engine pose to produce the intended final pose. Smd2Pac will do the subtraction and all of the complex math for you via a single argument. You could use studiomdl and Crowbar instead, but Smd2Pac usually does a better job of avoiding singularities and precision loss that would otherwise require you to manually create some fixup rotations.
 
-**Animation subtraction requires two SMD files.** The *destination SMD* contains the animation you want to see with pac in gmod. The *source SMD* contains the base pose for your model (ideally, the bind pose that was used in the destination SMD). If your model doesn't have an SMD animation that contains its bind pose, you should pick an SMD that contains the most neutral pose available, such as the idle standing animation.
+**Animation subtraction requires two SMD files.** The *destination SMD* contains the animation you want to see with pac in gmod. The *source SMD* contains the base pose for your model (ideally, the bind pose that was used in the destination SMD). If your model doesn't have an SMD animation that contains its bind pose, you should pick an SMD that contains the most neutral, motionless pose available, such as the idle standing animation.
 
 Only one frame from the *source SMD* will be used for subtraction on *all* frames of your *destination SMD*, so choose wisely. The very first frame (`time 0`) will suffice for most situations.
 
@@ -17,7 +17,7 @@ When you have chosen the best *source SMD* and frame to subtract from your *dest
 You can also use Smd2Pac strictly as an SMD animation subtractor. Add the argument `--dump-additive-smd` and Smd2Pac will write the subtracted (and thus now additive) *destination SMD* to a file, which you can then import into 3D software, compile into an MDL with studiomdl, etc.
 
 ## How to get the output animation data into your PAC3 outfit
-The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation data. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`), look for the `custom animation` element, and paste the json data string from Smd2Pac into its `data` property.
+The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation data. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`) with a text editor, look for the `custom animation` element, and paste the json data string from Smd2Pac into its `data` property.
 
 ![Where to paste img](https://i.postimg.cc/52hL6m87/Where-to-paste.png)
 
@@ -46,6 +46,8 @@ All named arguments are optional, unless `--ignore-bones` is present, in which c
 |`‑‑bone‑fixup`|Can be used multiple times. Specifies a fixup translation + rotation (in SMD coordinate space) for a specific bone. Syntax: `bone name` `TX` `TY` `TZ` `RX` `RY` `RZ`|`‑‑bone‑fixup ValveBiped.Bip01_Pelvis 0 0 0 0 0 90`|
 |`‑‑dont‑escape‑output`|By default, Smd2Pac escapes the output json text, which is necessary for importing into PAC3. This argument disables that.|`‑‑dont‑escape‑output`|
 |`‑‑hide‑warnings`|Hides all warning messages.|`‑‑hide-warnings`|
+|`‑‑parse-with-system-locale`|Read SMD files using your system's locale, instead of the expected locale for SMD files. Useful if your culture uses `1234,56`-style decimals and your other tools create SMD files with that decimal marker format.|`‑‑parse-with-system-locale`|
+|`‑‑write-with-system-locale`|Writes SMD files using your system's locale, instead of the expected locale for SMD files. Useful if your culture uses `1234,56`-style decimals and your other tools expect SMD files with that decimal marker format.|`‑‑write-with-system-locale`|
 
 <br/>
 
