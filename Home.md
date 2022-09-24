@@ -1,6 +1,7 @@
 # Basics
 ## Converting SMD files
 Find an SMD file, feed it to Smd2Pac, and you will get a text file containing PAC3 animation data. You can simply drag and drop your SMD file onto the Smd2Pac executable. From the command line, the path to the SMD file can be either the very first or very last parameter. Or, you can use the `--smd` argument to put it anywhere in your argument sequence. **_Get used to using the command line_, though, because you'll need it for...**
+
 ## Animation subtraction
 **Virtually every animation you convert will need to be subtracted!**
 
@@ -17,11 +18,11 @@ When you have chosen the best *source SMD* and frame to subtract from your *dest
 You can also use Smd2Pac strictly as an SMD animation subtractor. Add the argument `--dump-additive-smd` and Smd2Pac will write the subtracted (and thus now additive) *destination SMD* to a file, which you can then import into 3D software, compile into an MDL with studiomdl, etc.
 
 ## How to get the output animation data into your PAC3 outfit
-The `custom animation` part in PAC3 creates and accepts animation data in a json format. Smd2Pac outputs an escaped json string that contains your animation data. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`) with a text editor, look for the `custom animation` element, and paste the json data string from Smd2Pac into its `data` property.
+The `custom animation` part in PAC3 creates and accepts animation data in a JSON format. Smd2Pac outputs a simple txt file containing the processed animation data as an escaped JSON string. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long and it will not paste. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`) with a text editor, look for the `custom animation` element, and copy & paste the *entire* JSON data string created by Smd2Pac into the `data` property.
 
-![Where to paste img](https://i.postimg.cc/52hL6m87/Where-to-paste.png)
+![Where to paste img](https://i.postimg.cc/mk42s0bz/Where-to-paste-larger.png)
 
-Save the outfit file, then re-load your pac from that file. If pac still ignores it, you probably didn't paste it into the file correctly.
+Save your changes in the text editor, then switch back into gmod and re-load your pac from the outfit file. If the `custom animation` part still has empty animation data, you probably didn't paste it into the outfit file correctly.
 
 Alternatively, you can upload your animation data to a direct web link, like a pastebin paste, and set the `custom animation` part's `url` property to the URL of the paste.
 
