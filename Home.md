@@ -20,7 +20,7 @@ You can also use Smd2Pac strictly as an SMD animation subtractor. Add the argume
 ## How to get the output animation data into your PAC3 outfit
 The `custom animation` part in PAC3 creates and accepts animation data in a JSON format. Smd2Pac outputs a simple txt file containing the processed animation data as an escaped JSON string. In the PAC3 editor, you can copy and paste this string directly into the `data` property of the `custom animation` part, but gmod/pac/vgui may choke on it if the string is too long and it will not paste. To work around this, open up your pac outfit's file (in `garrysmod/data/pac3`) with a text editor, look for the `custom animation` element, and copy & paste the *entire* JSON data string created by Smd2Pac into the `data` property.
 
-![Where to paste img](https://i.postimg.cc/mk42s0bz/Where-to-paste-larger.png)
+![Where to paste larger](https://user-images.githubusercontent.com/6332277/199066523-85de76cf-1f7b-414e-94f4-9e568f167d5e.png)
 
 Save your changes in the text editor, then switch back into gmod and re-load your pac from the outfit file. If the `custom animation` part still has empty animation data, you probably didn't paste it into the outfit file correctly.
 
