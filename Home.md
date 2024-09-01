@@ -70,8 +70,8 @@ For example, if your subtracted SMD animation has an erroneous -90 Z rotation on
 
 ### Optimization
 Smd2Pac can optimize the output PAC3 animation data to some extent. Use the `--optimize` argument to set the optimization level.
-* `--optimize 0` No optimization.
-* `--optimize 1` Bones that have no perceptible movement for the entire animation are ignored. (Default)
+* `--optimize 0` No optimization. (Default)
+* `--optimize 1` Bones that have no perceptible movement for the entire animation are ignored. Affects subtracted SMDs only. Non-subtracted SMDs will not be optimized.
 
 ### Dumping subtracted SMDs
 With the `--dump-additive-smd` argument, Smd2Pac will write the subtracted SMD animations it calculated to a subfolder. You can import these SMDs into other software, compile them into MDLs, compare them with studiomdl/Crowbar's calculations, etc.
